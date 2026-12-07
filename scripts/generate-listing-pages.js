@@ -238,7 +238,7 @@ function generateListingPage(item) {
 
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="/css/style.css" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-9332749804326149"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9332749804326149" crossorigin="anonymous"></script>
   <script type="application/ld+json">
 ${jsonLdString}
   </script>
