@@ -127,7 +127,7 @@ function generateListingPage(item) {
   const config = CATEGORY_CONFIG[item.category] || CATEGORY_CONFIG.Farm;
   const cityState = [item.city, item.stateCode].filter(Boolean).join(', ');
   const stateSlug = slugify(item.state);
-  const canonicalUrl = `https://orchards-nearme.com/find/${item.slug}`;
+  const canonicalUrl = `https://www.orchards-nearme.com/find/${item.slug}`;
   const categoryPageUrl = `/find/${config.slugPrefix}${stateSlug}`;
   const chips = getFitChips(item);
 

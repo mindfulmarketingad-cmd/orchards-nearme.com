@@ -1219,7 +1219,7 @@ function generatePage({ city, state, code, fruit, fruitSlug, fruitLabel, imageIn
   const citySlug = slugify(city);
   const stateSlug = slugify(state);
   const urlSlug = `${fruitSlug}-orchards-near-${citySlug}-${stateSlug}`;
-  const canonicalUrl = `https://orchards-nearme.com/find/${urlSlug}`;
+  const canonicalUrl = `https://www.orchards-nearme.com/find/${urlSlug}`;
   const locationCount = CATEGORY_STATE_COUNTS[fruitSlug][state] || 0;
   const titleTag = `${fruitLabel} Near ${city}, ${state} | ${locationCount} Locations`;
   const h1 = `${fruitLabel} Near ${city}, ${state} - ${locationCount} Locations`;
@@ -1839,7 +1839,7 @@ function generateStateCategoryPage({ state, code, capitalCity, categoryValue, im
   const config = STATE_CATEGORY_CONFIG[categoryValue];
   const stateSlug = slugify(state);
   const urlSlug = `${config.slugPrefix}${stateSlug}`;
-  const canonicalUrl = `https://orchards-nearme.com/find/${urlSlug}`;
+  const canonicalUrl = `https://www.orchards-nearme.com/find/${urlSlug}`;
   const locationCount = CATEGORY_STATE_COUNTS[categoryValue === 'Garden Center' ? 'garden-centers' : (categoryValue === 'Orchard' ? 'all-orchards' : 'all-farms')][state] || 0;
   const titleTag = `All ${config.label} in ${state} | ${locationCount} Locations`;
   const h1 = `All ${config.label} in ${state} - ${locationCount} Locations`;
@@ -2098,7 +2098,7 @@ function generateHayridesPage({ city, state, code, imageIndex }) {
   const citySlug = slugify(city);
   const stateSlug = slugify(state);
   const urlSlug = `hayrides-near-${citySlug}-${stateSlug}`;
-  const canonicalUrl = `https://orchards-nearme.com/find/${urlSlug}`;
+  const canonicalUrl = `https://www.orchards-nearme.com/find/${urlSlug}`;
   const locationCount = CATEGORY_STATE_COUNTS['hayrides'][state] || 0;
   const titleTag = `Hayrides Near ${city}, ${state} | ${locationCount} Locations`;
   const h1 = `Hayrides Near ${city}, ${state} - ${locationCount} Locations`;
@@ -2337,7 +2337,7 @@ function generateUPickFarmsPage({ city, state, code, imageIndex }) {
   const citySlug = slugify(city);
   const stateSlug = slugify(state);
   const urlSlug = `u-pick-farms-near-${citySlug}-${stateSlug}`;
-  const canonicalUrl = `https://orchards-nearme.com/find/${urlSlug}`;
+  const canonicalUrl = `https://www.orchards-nearme.com/find/${urlSlug}`;
   const locationCount = CATEGORY_STATE_COUNTS['u-pick-farms'][state] || 0;
   const titleTag = `U-Pick Farms Near ${city}, ${state} | ${locationCount} Locations`;
   const h1 = `U-Pick Farms Near ${city}, ${state} - ${locationCount} Locations`;
@@ -2513,7 +2513,7 @@ function generatePatchPage({ city, state, code, patchSlug, patchLabel, imageSrc,
   const citySlug = slugify(city);
   const stateSlug = slugify(state);
   const urlSlug = `${patchSlug}-near-${citySlug}-${stateSlug}`;
-  const canonicalUrl = `https://orchards-nearme.com/find/${urlSlug}`;
+  const canonicalUrl = `https://www.orchards-nearme.com/find/${urlSlug}`;
   const locationCount = CATEGORY_STATE_COUNTS[patchSlug][state] || 0;
   const titleTag = `${patchLabel} Near ${city}, ${state} | ${locationCount} Locations`;
   const h1 = `${patchLabel} Near ${city}, ${state} - ${locationCount} Locations`;
@@ -2685,7 +2685,7 @@ function generateGardenCenterPage({ city, state, code }) {
   const citySlug = slugify(city);
   const stateSlug = slugify(state);
   const urlSlug = `garden-centers-near-${citySlug}-${stateSlug}`;
-  const canonicalUrl = `https://orchards-nearme.com/find/${urlSlug}`;
+  const canonicalUrl = `https://www.orchards-nearme.com/find/${urlSlug}`;
   const locationCount = CATEGORY_STATE_COUNTS['garden-centers'][state] || 0;
   const titleTag = `Garden Centers Near ${city}, ${state} | ${locationCount} Locations`;
   const h1 = `Garden Centers Near ${city}, ${state} - ${locationCount} Locations`;
@@ -2875,7 +2875,7 @@ for (const fruit of fruits) {
     const filename = `${fruit.fruitSlug}-orchards-near-${citySlug}-${stateSlug}.html`;
     const filePath = path.join(findDir, filename);
     fs.writeFileSync(filePath, generatePage({ ...cap, ...fruit, imageIndex }), 'utf8');
-    const url = `https://orchards-nearme.com/find/${fruit.fruitSlug}-orchards-near-${citySlug}-${stateSlug}`;
+    const url = `https://www.orchards-nearme.com/find/${fruit.fruitSlug}-orchards-near-${citySlug}-${stateSlug}`;
     allUrls.push(url);
     console.log('Generated:', filename);
   });
@@ -2887,7 +2887,7 @@ for (const cap of capitals) {
   const filename = `garden-centers-near-${citySlug}-${stateSlug}.html`;
   const filePath = path.join(findDir, filename);
   fs.writeFileSync(filePath, generateGardenCenterPage(cap), 'utf8');
-  const url = `https://orchards-nearme.com/find/garden-centers-near-${citySlug}-${stateSlug}`;
+  const url = `https://www.orchards-nearme.com/find/garden-centers-near-${citySlug}-${stateSlug}`;
   allUrls.push(url);
   console.log('Generated:', filename);
 }
@@ -2921,7 +2921,7 @@ for (const patch of patches) {
     const filePath = path.join(findDir, filename);
     const imageAlt = `${patch.imageAlt} near ${cap.city}, ${cap.state}`;
     fs.writeFileSync(filePath, generatePatchPage({ ...cap, ...patch, imageAlt }), 'utf8');
-    const url = `https://orchards-nearme.com/find/${patch.patchSlug}-near-${citySlug}-${stateSlug}`;
+    const url = `https://www.orchards-nearme.com/find/${patch.patchSlug}-near-${citySlug}-${stateSlug}`;
     allUrls.push(url);
     console.log('Generated:', filename);
   }
@@ -2933,7 +2933,7 @@ capitals.forEach((cap, imageIndex) => {
   const filename = `u-pick-farms-near-${citySlug}-${stateSlug}.html`;
   const filePath = path.join(findDir, filename);
   fs.writeFileSync(filePath, generateUPickFarmsPage({ ...cap, imageIndex }), 'utf8');
-  const url = `https://orchards-nearme.com/find/u-pick-farms-near-${citySlug}-${stateSlug}`;
+  const url = `https://www.orchards-nearme.com/find/u-pick-farms-near-${citySlug}-${stateSlug}`;
   allUrls.push(url);
   console.log('Generated:', filename);
 });
@@ -2945,7 +2945,7 @@ for (const categoryValue of Object.keys(STATE_CATEGORY_CONFIG)) {
     const filename = `${config.slugPrefix}${stateSlug}.html`;
     const filePath = path.join(findDir, filename);
     fs.writeFileSync(filePath, generateStateCategoryPage({ state: cap.state, code: cap.code, capitalCity: cap.city, categoryValue, imageIndex }), 'utf8');
-    const url = `https://orchards-nearme.com/find/${config.slugPrefix}${stateSlug}`;
+    const url = `https://www.orchards-nearme.com/find/${config.slugPrefix}${stateSlug}`;
     allUrls.push(url);
     console.log('Generated:', filename);
   });
@@ -2958,7 +2958,7 @@ hayrideCapitals.forEach((cap, imageIndex) => {
   const filename = `hayrides-near-${citySlug}-${stateSlug}.html`;
   const filePath = path.join(findDir, filename);
   fs.writeFileSync(filePath, generateHayridesPage({ ...cap, imageIndex }), 'utf8');
-  const url = `https://orchards-nearme.com/find/hayrides-near-${citySlug}-${stateSlug}`;
+  const url = `https://www.orchards-nearme.com/find/hayrides-near-${citySlug}-${stateSlug}`;
   allUrls.push(url);
   console.log('Generated:', filename);
 });

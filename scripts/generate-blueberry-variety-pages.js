@@ -7,7 +7,7 @@ const path = require('path');
 const OUT_DIR = path.join(__dirname, '..', 'fruits');
 if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const SITE_URL = 'https://orchards-nearme.com';
+const SITE_URL = 'https://www.orchards-nearme.com';
 const PUB_DATE = '2025-07-01';
 
 function tasteChartHtml(ratings) {

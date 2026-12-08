@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const OUT_DIR = path.join(__dirname, '..', 'blog');
-const SITE_URL = 'https://orchards-nearme.com';
+const SITE_URL = 'https://www.orchards-nearme.com';
 const PUB_DATE = '2025-07-01';
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

@@ -466,7 +466,7 @@ const STATES = [
   },
 ];
 
-const SITE_URL = 'https://orchards-nearme.com';
+const SITE_URL = 'https://www.orchards-nearme.com';
 const PUB_DATE = '2025-07-01';
 
 function stateSlugToFindSlug(stateSlug) {
@@ -778,11 +778,11 @@ ${items}
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog | Orchards Near Me</title>
   <meta name="description" content="All of our seasonal picking guides in one place. Find out when apple picking season starts in every state, organized by region." />
-  <link rel="canonical" href="https://orchards-nearme.com/blog" />
+  <link rel="canonical" href="https://www.orchards-nearme.com/blog" />
   <meta property="og:title" content="Blog | Orchards Near Me" />
   <meta property="og:description" content="All of our seasonal picking guides in one place, organized by region." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://orchards-nearme.com/blog" />
+  <meta property="og:url" content="https://www.orchards-nearme.com/blog" />
 
   <link rel="icon" href="/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://orchards-nearme.com/sitemap.xml
+Sitemap: https://www.orchards-nearme.com/sitemap.xml
