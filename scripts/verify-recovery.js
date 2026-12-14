@@ -1,58 +1,17 @@
 #!/usr/bin/env node
 'use strict';
 
-// Checks the recovered URL map: every CSV URL either 301s to a real page or
-// is a restored page, copied review text is gone, and the sitemap covers
-// every indexable page. Also serves the redirects once and requests a sample.
+// Checks the recovered URL map from files in the repo: every legacy listing
+// slug 301s to the current page for that place ID, restored pages exist,
+// copied review text is gone, and the sitemap covers every indexable page.
+// Does not read git history.
 
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
-const { execFileSync } = require('child_process');
+const { plan } = require('./legacy-routes');
 
 const root = path.join(__dirname, '..');
-const csvPath = process.argv[2] || '/home/ubuntu/.cursor/projects/workspace/uploads/orchards-nearme.com_0429.csv';
-
-function parseCSV(text) {
-  const rows = [];
-  let i = 0;
-  function parseRow() {
-    const fields = [];
-    let cur = '';
-    let quoted = false;
-    while (i < text.length) {
-      const c = text[i++];
-      if (quoted) {
-        if (c === '"') {
-          if (text[i] === '"') {
-            cur += '"';
-            i++;
-          } else quoted = false;
-        } else cur += c;
-      } else if (c === '"') quoted = true;
-      else if (c === ',') {
-        fields.push(cur);
-        cur = '';
-      } else if (c === '\n') {
-        fields.push(cur);
-        return fields;
-      } else if (c !== '\r') cur += c;
-    }
-    if (cur.length || fields.length) fields.push(cur);
-    return fields;
-  }
-  const header = parseRow();
-  while (i < text.length) {
-    const fields = parseRow();
-    if (fields.length === 1 && fields[0] === '') continue;
-    const row = {};
-    header.forEach((key, index) => {
-      row[key] = fields[index] || '';
-    });
-    rows.push(row);
-  }
-  return rows;
-}
 
 function fileFor(urlPath) {
   const rel = urlPath.replace(/^\//, '').replace(/\/$/, '');
@@ -103,27 +62,41 @@ async function main() {
     if (entry.statusCode !== 301) errors.push(entry.source + ' is not a 301');
   });
 
-  const rows = parseCSV(fs.readFileSync(csvPath, 'utf8'));
-  const outcomes = { restored: 0, redirected: 0 };
-  rows.forEach((row) => {
-    let urlPath = new URL(row.url).pathname.replace(/\/$/, '') || '/';
-    if (urlPath !== '/' && urlPath.endsWith('/')) urlPath = urlPath.slice(0, -1);
-    const hops = [];
-    let cursor = urlPath;
-    for (let i = 0; i < 4; i++) {
-      const entry = redirects.get(cursor);
-      if (!entry) break;
-      hops.push(entry.destination);
-      cursor = entry.destination;
+  const listings = JSON.parse(fs.readFileSync(path.join(root, 'data', 'listings.json'), 'utf8'));
+  const currentById = new Map(listings.listings.map((item) => [item.id, item]));
+  const legacy = JSON.parse(fs.readFileSync(path.join(root, 'data', 'legacy-listing-slugs.json'), 'utf8'));
+  const { restore, redirect: planned } = plan(listings.listings);
+  let restored = 0;
+  let redirected = 0;
+
+  Object.keys(legacy.slugs || {}).forEach((oldSlug) => {
+    const source = '/find/' + oldSlug;
+    const currentItem = currentById.get(legacy.slugs[oldSlug]);
+    const entry = redirects.get(source);
+    const destination = currentItem ? '/find/' + currentItem.slug : '';
+    if (!entry || entry.destination !== destination || !fileFor(destination)) {
+      errors.push(source + ' should 301 to ' + destination);
+    } else {
+      redirected++;
     }
-    const file = fileFor(cursor);
-    if (!file) errors.push(urlPath + ' ends at missing ' + cursor);
-    else if (hops.length === 0) outcomes.restored++;
-    else if (hops.length === 1) outcomes.redirected++;
-    else errors.push(urlPath + ' chains through ' + hops.join(' -> '));
   });
 
-  const listings = JSON.parse(fs.readFileSync(path.join(root, 'data', 'listings.json'), 'utf8'));
+  restore.forEach((page) => {
+    if (redirects.has(page.source) || !fileFor(page.source)) {
+      errors.push(page.source + ' should be a restored page');
+    } else {
+      restored++;
+    }
+  });
+
+  planned.forEach((entry) => {
+    const redirect = redirects.get(entry.source);
+    if (!redirect || redirect.destination !== entry.destination || !fileFor(entry.destination)) {
+      errors.push(entry.source + ' should 301 to ' + entry.destination);
+    } else {
+      redirected++;
+    }
+  });
   listings.listings.forEach((item) => {
     if (item.review || item.reviewAuthor) errors.push('review text still on ' + item.slug);
     if (!Array.isArray(item.keywords)) errors.push('missing keywords on ' + item.slug);
@@ -135,22 +108,6 @@ async function main() {
       errors.push('copied review still in ' + path.relative(root, file));
     }
   });
-
-  const old = JSON.parse(
-    execFileSync(
-      'git',
-      ['show', 'origin/claude/listing-card-distance-input-9ggh0c:data/listings.json'],
-      { cwd: root, maxBuffer: 64 * 1024 * 1024, encoding: 'utf8' }
-    )
-  );
-  const oldBySlug = new Map(old.listings.map((item) => [item.slug, item]));
-  const currentById = new Map(listings.listings.map((item) => [item.id, item]));
-  const charlie = redirects.get('/find/charlie-s-cherries');
-  const oldCharlie = oldBySlug.get('charlie-s-cherries');
-  const currentCharlie = oldCharlie && currentById.get(oldCharlie.id);
-  if (!charlie || !currentCharlie || charlie.destination !== '/find/' + currentCharlie.slug) {
-    errors.push('charlie-s-cherries did not redirect by place id');
-  }
 
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   const locs = new Set();
@@ -230,7 +187,7 @@ async function main() {
   }
   server.close();
 
-  console.log(`CSV outcomes: ${outcomes.restored} restored, ${outcomes.redirected} redirected, ${rows.length} total.`);
+  console.log(`Recovery outcomes: ${restored} restored, ${redirected} redirected.`);
   if (errors.length) {
     console.error(errors.slice(0, 40).join('\n'));
     console.error(errors.length + ' checks failed');
