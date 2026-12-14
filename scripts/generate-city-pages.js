@@ -71,7 +71,10 @@ function computeCategoryStateCounts() {
     if (!state) continue;
     const text = ((item.name || '') + ' ' + (item.review || '')).toLowerCase();
     for (const slug of Object.keys(KEYWORD_MATCHERS)) {
-      if (KEYWORD_MATCHERS[slug](item, text)) {
+      const matched = Array.isArray(item.keywords)
+        ? item.keywords.includes(slug)
+        : KEYWORD_MATCHERS[slug](item, text);
+      if (matched) {
         counts[slug][state] = (counts[slug][state] || 0) + 1;
       }
     }

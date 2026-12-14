@@ -4,7 +4,8 @@
   "description": "A friendly, family-focused directory website that helps people **find orchards near me** — apple and cherry picking locations, pick-your-own farms, and garden centers — across all 50 US states, shown on an interactive Leaflet map.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/listing-keywords.js && node scripts/unpublish-copied-reviews.js && node scripts/generate-recovered-category-pages.js && node scripts/build-legacy-redirects.js && node scripts/sync-sitemap.js && node scripts/verify-recovery.js",
+    "test": "node scripts/verify-recovery.js"
   },
   "repository": {
     "type": "git",
