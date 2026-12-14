@@ -45,6 +45,10 @@ const KEYWORD_DEFS = [
 ];
 
 function getFitChips(item) {
+  if (Array.isArray(item.keywords)) {
+    const set = new Set(item.keywords);
+    return KEYWORD_DEFS.filter((def) => set.has(def.slug));
+  }
   const text = (item.name + ' ' + (item.review || '')).toLowerCase();
   return KEYWORD_DEFS.filter((def) => def.test(item, text));
 }
@@ -135,8 +139,8 @@ function generateListingPage(item) {
   const ratingSummary = item.rating
     ? `rated ${item.rating} out of 5 from ${item.reviewCount.toLocaleString()} reviews`
     : 'a pick-your-own destination';
-  const desc = `${displayName} is a ${item.category.toLowerCase()} in ${cityState}, ${ratingSummary}. Get directions, hours info, reviews, and contact details.`;
-  const ogDesc = `${item.category} in ${cityState}${item.rating ? ' · ' + item.rating + ' stars' : ''}. View address, directions, and reviews.`;
+  const desc = `${displayName} is a ${item.category.toLowerCase()} in ${cityState}, ${ratingSummary}. Get directions, hours info, ratings, and contact details.`;
+  const ogDesc = `${item.category} in ${cityState}${item.rating ? ' · ' + item.rating + ' stars' : ''}. View address, directions, and ratings.`;
 
   const aboutText = buildAbout(item, displayName, chips);
 
@@ -146,7 +150,7 @@ function generateListingPage(item) {
 
   const reviewSection = item.rating
     ? `<section class="listing-section">
-          <h2>Reviews</h2>
+          <h2>Rating</h2>
           <div class="review-summary">
             <span class="review-score-num">${item.rating}</span>
             <div class="review-summary-meta">
@@ -154,9 +158,6 @@ function generateListingPage(item) {
               <span class="muted">${item.reviewCount.toLocaleString()} Google reviews</span>
             </div>
           </div>
-          ${item.review
-            ? `<blockquote class="card-review">“${escapeHtml(item.review)}”${item.reviewAuthor ? '<cite>' + escapeHtml(item.reviewAuthor) + '</cite>' : ''}</blockquote>`
-            : ''}
         </section>`
     : '';
 

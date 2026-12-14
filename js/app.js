@@ -118,15 +118,22 @@
   function matchesKeyword(item) {
     var def = findKeywordDef(state.keyword);
     if (!def) return true;
+    if (Array.isArray(item.keywords)) return item.keywords.indexOf(state.keyword) !== -1;
     var text = (item.name + ' ' + (item.review || '')).toLowerCase();
     return def.test(item, text);
   }
 
   function getFitChips(item) {
-    var text = (item.name + ' ' + (item.review || '')).toLowerCase();
     var matches = [];
-    for (var i = 0; i < KEYWORD_DEFS.length; i++) {
-      if (KEYWORD_DEFS[i].test(item, text)) matches.push(KEYWORD_DEFS[i]);
+    if (Array.isArray(item.keywords)) {
+      for (var i = 0; i < KEYWORD_DEFS.length; i++) {
+        if (item.keywords.indexOf(KEYWORD_DEFS[i].slug) !== -1) matches.push(KEYWORD_DEFS[i]);
+      }
+      return matches;
+    }
+    var text = (item.name + ' ' + (item.review || '')).toLowerCase();
+    for (var j = 0; j < KEYWORD_DEFS.length; j++) {
+      if (KEYWORD_DEFS[j].test(item, text)) matches.push(KEYWORD_DEFS[j]);
     }
     return matches;
   }
@@ -357,11 +364,6 @@
     var ratingLine = item.rating
       ? '<span class="stars">' + stars(item.rating) + '</span> ' + item.rating + ' (' + item.reviewCount.toLocaleString() + ' reviews)'
       : 'No rating yet';
-    var review = item.review
-      ? '<blockquote class="card-review">“' + escapeHtml(item.review) + '”' +
-        (item.reviewAuthor ? '<cite>' + escapeHtml(item.reviewAuthor) + '</cite>' : '') +
-        '</blockquote>'
-      : '';
     var directions =
       'https://www.google.com/maps/dir/?api=1&destination=' +
       encodeURIComponent(item.name + ' ' + item.address) +
@@ -382,7 +384,6 @@
       '</div>' +
       fitChipsHtml(item) +
       '<p class="card-address">' + escapeHtml(meta) + dist + '<br>' + escapeHtml(item.address) + '</p>' +
-      review +
       '<div class="card-links">' +
       '<a href="' + directions + '" target="_blank" rel="noopener nofollow">Get directions</a>' +
       website +

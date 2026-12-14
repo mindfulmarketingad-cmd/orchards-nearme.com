@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { keywordsFor } = require('./listing-keywords');
 
 const API_KEY =
   process.env.GOOGLE_PLACES_API_KEY ||
@@ -106,9 +107,9 @@ function normalize(place, category) {
   const state = getComponent(comps, 'administrative_area_level_1');
   const postal = getComponent(comps, 'postal_code');
 
-  // pick the highest-rated short-ish review, fall back to first
-  let quotedReview = '';
-  let reviewAuthor = '';
+  // Review text is used only to classify fruit keywords, then discarded.
+  // Individual Google reviews are not stored or published.
+  let reviewText = '';
   if (Array.isArray(place.reviews) && place.reviews.length) {
     const sorted = [...place.reviews].sort(
       (a, b) => (b.rating || 0) - (a.rating || 0)
@@ -116,16 +117,13 @@ function normalize(place, category) {
     for (const r of sorted) {
       const text = stripEmoji(r.text && r.text.text ? r.text.text : '');
       if (text && text.length > 30) {
-        quotedReview = text.length > 280 ? text.slice(0, 277).trim() + '...' : text;
-        reviewAuthor = stripEmoji(
-          (r.authorAttribution && r.authorAttribution.displayName) || ''
-        );
+        reviewText = text;
         break;
       }
     }
   }
 
-  return {
+  const item = {
     id: place.id,
     name: stripEmoji(place.displayName ? place.displayName.text : ''),
     category,
@@ -139,9 +137,11 @@ function normalize(place, category) {
     rating: place.rating || null,
     reviewCount: place.userRatingCount || 0,
     website: place.websiteUri || '',
-    review: quotedReview,
-    reviewAuthor,
+    review: reviewText,
   };
+  item.keywords = keywordsFor(item);
+  delete item.review;
+  return item;
 }
 
 async function main() {
@@ -166,7 +166,7 @@ async function main() {
           const existing = byId.get(item.id);
           if (!existing) {
             byId.set(item.id, item);
-          } else if (!existing.review && item.review) {
+          } else if ((item.keywords || []).length > (existing.keywords || []).length) {
             byId.set(item.id, { ...item, category: existing.category });
           }
         }

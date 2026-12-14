@@ -115,7 +115,7 @@ function main() {
   <main id="main" class="page">
     <div class="container">
       <h1>Our Partners</h1>
-      <p class="lead">Every orchard, farm, and garden center listed on Orchards Near Me &mdash; ${total.toLocaleString()} in all. Search by name or city, or filter by type and state, then click through for hours info, directions, and reviews.</p>
+      <p class="lead">Every orchard, farm, and garden center listed on Orchards Near Me &mdash; ${total.toLocaleString()} in all. Search by name or city, or filter by type and state, then click through for hours info, directions, and ratings.</p>
 
       <div class="partners-toolbar">
         <input type="search" id="partnerSearch" class="partners-search" placeholder="Search by name or city&hellip;" aria-label="Search partners by name or city" />

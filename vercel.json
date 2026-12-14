@@ -6,8 +6,928 @@
     {
       "source": "/data/listings.json",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/apple-picking-season",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/a-and-p-nursery",
+      "destination": "/find/a-p-nursery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/a-piazza-nursery-and-landscape-solutions",
+      "destination": "/find/a-piazza-nursery-landscape-solutions",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/adam-s-apple-orchard-and-country-store",
+      "destination": "/find/adams-apple-orchard-country-store",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/adam-s-berry-farm",
+      "destination": "/find/adams-berry-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/agra-greenhouse-s",
+      "destination": "/find/agra-greenhouses",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/allman-farms-and-orchards",
+      "destination": "/find/allman-farms-orchards",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/andy-s-garden-center",
+      "destination": "/find/andys-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/atlantic-nursery-and-garden-shop",
+      "destination": "/find/atlantic-nursery-garden-shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/austin-s-backyard-garden",
+      "destination": "/find/austins-backyard-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/baugher-s-orchards-farm-and-bakery",
+      "destination": "/find/baughers-orchards-farm-bakery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/baughers-fruits-and-vegetables",
+      "destination": "/find/baughers-fruits-vegetables",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/bella-terra-landscapes-and-garden-center",
+      "destination": "/find/bella-terra-landscapes-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/big-sky-orchards-and-hops-farm",
+      "destination": "/find/big-sky-orchards-hops-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/blue-barn-farms-naturally-grown-blueberries-and-produce",
+      "destination": "/find/blue-barn-farms-naturally-grown-blueberries-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/blueberry-picking-arizona",
+      "destination": "/find/blueberry-picking-orchards-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/blueberry-picking-iowa",
+      "destination": "/find/blueberry-picking-orchards-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/blueberry-picking-kansas",
+      "destination": "/find/blueberry-picking-orchards-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/bob-s-market-and-greenhouses-inc",
+      "destination": "/find/bobs-market-greenhouses-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/botanica-nursery-and-landscape",
+      "destination": "/find/botanica-nursery-landscape",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/boyer-nurseries-and-orchards-inc",
+      "destination": "/find/boyer-nurseries-orchards-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/bressler-s-nursery-and-landscaping",
+      "destination": "/find/bresslers-nursery-landscaping",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/brown-s-harvest",
+      "destination": "/find/browns-harvest",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/burke-nursery-and-garden-centre",
+      "destination": "/find/burke-nursery-garden-centre",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/calvert-s-plant-interiors-inc",
+      "destination": "/find/calverts-plant-interiors-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cane-row-nursery-and-landscaping",
+      "destination": "/find/cane-row-nursery-landscaping",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/carol-s-delectables",
+      "destination": "/find/carols-delectables",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/carolyn-s-farm-and-orchard",
+      "destination": "/find/carolyns-farm-and-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cashman-nursery-and-landscaping",
+      "destination": "/find/cashman-nursery-landscaping",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cayer-gardens-and-landscaping",
+      "destination": "/find/cayer-gardens-landscaping",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cedar-circle-farm-and-education-center",
+      "destination": "/find/cedar-circle-farm-education-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/champney-s-blueberry-farm",
+      "destination": "/find/champneys-blueberry-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/chandler-s-orchard-and-country-market",
+      "destination": "/find/chandlers-orchard-country-market",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/charlie-s-cherries",
+      "destination": "/find/charlies-cherries",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cherry-picking-kansas",
+      "destination": "/find/cherry-picking-orchards-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cherry-picking-louisiana",
+      "destination": "/find/cherry-picking-orchards-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cherry-picking-nevada",
+      "destination": "/find/cherry-picking-orchards-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/clegg-s-nursery-donmoor",
+      "destination": "/find/cleggs-nursery-donmoor",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/clegg-s-nursery-greenwell-springs",
+      "destination": "/find/cleggs-nursery-greenwell-springs",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cordelia-s-farm",
+      "destination": "/find/cordelias-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/country-apple-orchard-and-christmas-tree-farm",
+      "destination": "/find/country-apple-orchard-christmas-tree-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/country-boy-s",
+      "destination": "/find/country-boys",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/cy-and-dee-s-blackberry-patch",
+      "destination": "/find/cy-dees-blackberry-patch",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/dj-s-berry-patch",
+      "destination": "/find/djs-berry-patch",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/driving-wind-berry-farm-and-cafe",
+      "destination": "/find/driving-wind-berry-farm-cafe",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/easy-pickin-s-orchard",
+      "destination": "/find/easy-pickins-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/ebenezer-nursery-and-landscaping-services",
+      "destination": "/find/ebenezer-nursery-landscaping-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/echter-s-nursery-and-garden-center",
+      "destination": "/find/echters-nursery-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/eugene-garden-and-harvest-center",
+      "destination": "/find/eugene-garden-harvest-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/family-tree-nursery-overland-park-ks",
+      "destination": "/find/family-tree-nursery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/fanny-s-fruit-farm-and-pumpkin-patch",
+      "destination": "/find/fannys-fruit-farm-pumpkin-patch",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/farm-and-garden",
+      "destination": "/find/farm-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/fast-s-greenery",
+      "destination": "/find/fasts-greenery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/faulkner-s-market",
+      "destination": "/find/faulkners-market",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/ferguson-s-garden-center",
+      "destination": "/find/fergusons-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/frasier-s-nursery-inc",
+      "destination": "/find/frasiers-nursery-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/fruit-acres-farm-market-and-u-pick",
+      "destination": "/find/fruit-acres-farm-market-u-pick",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/gardel-s-garden",
+      "destination": "/find/gardels-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/garden-world-abilene-tx",
+      "destination": "/find/garden-world-abilene",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/gardener-s-supply-company-williston-vt",
+      "destination": "/find/gardeners-supply-company-williston",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/gary-s-garden-center",
+      "destination": "/find/garys-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/george-s-orr-and-sons-inc",
+      "destination": "/find/george-s-orr-sons-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/getman-s-orchard-and-vineyard",
+      "destination": "/find/getmans-orchard-vineyard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/gordon-s-creek-fruit-orchard",
+      "destination": "/find/gordons-creek-fruit-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/green-fields-nursery-and-landscaping-company",
+      "destination": "/find/green-fields-nursery-landscaping-company",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/greenhaven-gardens-and-nursery",
+      "destination": "/find/greenhaven-gardens-nursery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/grovetown-farm-and-garden-center",
+      "destination": "/find/grovetown-farm-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/h-and-b-greenhouse-and-nursery",
+      "destination": "/find/h-b-greenhouse-nursery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hallock-s-u-pick-farm-and-greenhouse-llc",
+      "destination": "/find/hallocks-u-pick-farm-greenhouse-llc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hanna-s-garden-shop",
+      "destination": "/find/hannas-garden-shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hawthorn-house-and-orchards",
+      "destination": "/find/hawthorn-house-orchards",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hebert-s-garden-center",
+      "destination": "/find/heberts-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hi-line-prairie-gardens-and-orchard",
+      "destination": "/find/hi-line-prairie-gardens-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/higson-s-farm",
+      "destination": "/find/higsons-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hilda-s-organic-u-pick",
+      "destination": "/find/hildas-organic-u-pick",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hilljack-s-garden-shack",
+      "destination": "/find/hilljacks-garden-shack",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hilltop-gardens-westminster-co",
+      "destination": "/find/hilltop-gardens",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hilltop-nursery-and-garden-center",
+      "destination": "/find/hilltop-nursery-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/himmel-s-landscape-and-garden-center-llc",
+      "destination": "/find/himmels-landscape-and-garden-center-llc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/homestead-gardens-severna-park-md",
+      "destination": "/find/homestead-gardens-severna-park",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/horning-mulch-and-greenhouse",
+      "destination": "/find/horning-mulch-greenhouse",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hudak-farm-stand-and-greenhouse",
+      "destination": "/find/hudak-farm-stand-greenhouse",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/hyams-garden-and-accent-store",
+      "destination": "/find/hyams-garden-accent-store",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/i-and-g-farms-inc",
+      "destination": "/find/i-g-farms-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/ili-k-pono-gardens-nursery-and-farm",
+      "destination": "/find/ili-k-pono-gardens-nursery-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/jackson-s-greenhouse",
+      "destination": "/find/jacksons-greenhouse",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/jared-s-nursery-gift-and-garden",
+      "destination": "/find/jareds-nursery-gift-and-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/jeff-s-green-houses-and-gift-shop",
+      "destination": "/find/jeffs-green-houses-gift-shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/john-and-linda-s-fruit-and-berry-farm",
+      "destination": "/find/john-lindas-fruit-and-berry-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/johnson-s-corner-farm",
+      "destination": "/find/johnsons-corner-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/johnson-s-garden-center-west",
+      "destination": "/find/johnsons-garden-center-west",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/ken-s-gardens",
+      "destination": "/find/kens-gardens",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/king-s-greenhouse",
+      "destination": "/find/kings-greenhouse",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/kingsdene-nursery-and-garden-center",
+      "destination": "/find/kingsdene-nursery-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/leon-s-garden-world",
+      "destination": "/find/leons-garden-world",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/leon-s-garden-world-llc",
+      "destination": "/find/leons-garden-world-llc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/logullo-s-garden-center",
+      "destination": "/find/logullos-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/lohr-s-orchard",
+      "destination": "/find/lohrs-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/lord-s-landscaping-and-garden-center",
+      "destination": "/find/lords-landscaping-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/m-and-c-vessey-farm",
+      "destination": "/find/m-c-vessey-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/mack-s-apples",
+      "destination": "/find/macks-apples",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/maple-lawn-farms-inc-orchards-and-farm-market",
+      "destination": "/find/maple-lawn-farms-inc-orchards-farm-market",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/martin-s-garden-center",
+      "destination": "/find/martins-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/martin-s-home-and-garden",
+      "destination": "/find/martins-home-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/maryland-flower-and-foliage-co",
+      "destination": "/find/maryland-flower-foliage-co",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/meadowlark-farm-orchard-and-cidery",
+      "destination": "/find/meadowlark-farm-orchard-cidery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/meadows-farms-nurseries-and-landscape-harpers-ferry-wv",
+      "destination": "/find/meadows-farms-nurseries-and-landscape-harpers-ferry",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/meadows-farms-nurseries-and-landscape-leesburg-va",
+      "destination": "/find/meadows-farms-nurseries-and-landscape-leesburg",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/mid-florida-nurseries-and-tree-farm-inc",
+      "destination": "/find/mid-florida-nurseries-tree-farm-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/miller-farms-clinton-md",
+      "destination": "/find/miller-farms-clinton",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/mincer-orchard-and-farms",
+      "destination": "/find/mincer-orchard-farms",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/mother-nature-s-farm",
+      "destination": "/find/mother-natures-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/nielsen-kids-u-pick-pumpkin-and-sweetcorn-patch",
+      "destination": "/find/nielsen-kids-u-pick-pumpkin-sweetcorn-patch",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/northcutt-s-wholesale-nursery",
+      "destination": "/find/northcutts-wholesale-nursery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/o-k-farms-hawai-i",
+      "destination": "/find/o-k-farms-hawaii",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/orchard-valley-farms-and-market-and-black-bridge-winery",
+      "destination": "/find/orchard-valley-farms-market-and-black-bridge-winery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/orchards-near-annapolis-maryland",
+      "destination": "/find/all-orchards-in-maryland",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/orchards-near-bismarck-north-dakota",
+      "destination": "/find/all-orchards-in-north-dakota",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/orchards-near-columbia-south-carolina",
+      "destination": "/find/all-orchards-in-south-carolina",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/orchards-near-dover-delaware",
+      "destination": "/find/all-orchards-in-delaware",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/osborne-s-farm-and-garden-center-of-hooksett",
+      "destination": "/find/osbornes-farm-garden-center-of-hooksett",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/pack-s-nursery-and-garden-center",
+      "destination": "/find/packs-nursery-and-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/palisade-peach-shack-u-pick-tours-and-fruit-stand",
+      "destination": "/find/palisade-peach-shack-u-pick-tours-fruit-stand",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/panorama-orchards-and-farm-market",
+      "destination": "/find/panorama-orchards-farm-market",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/peach-picking-kansas",
+      "destination": "/find/peach-picking-orchards-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/peachfork-orchards-and-vineyards",
+      "destination": "/find/peachfork-orchards-vineyards",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/piedmont-feed-and-garden-center",
+      "destination": "/find/piedmont-feed-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/pumpkin-patches-near-me",
+      "destination": "/find/pumpkin-patch-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/pumpkin-patches-near-salem-oregon",
+      "destination": "/find/pumpkin-patch-near-salem-oregon",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/pumpkin-patches-near-santa-fe-new-mexico",
+      "destination": "/find/pumpkin-patch-near-santa-fe-new-mexico",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/r-and-a-orchards",
+      "destination": "/find/r-a-orchards",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/reddington-s-farm-and-orchard",
+      "destination": "/find/reddingtons-farm-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/reese-s-plants",
+      "destination": "/find/reeses-plants",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/richard-s-garden-center-llc",
+      "destination": "/find/richards-garden-center-llc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/river-s-edge-garden-center",
+      "destination": "/find/rivers-edge-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/roche-farm-and-garden-inc",
+      "destination": "/find/roche-farm-garden-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/rocky-ridge-nursery-and-landscaping",
+      "destination": "/find/rocky-ridge-nursery-landscaping",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/ronnie-s-berry-farm",
+      "destination": "/find/ronnies-berry-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/ruby-s-produce-and-garden",
+      "destination": "/find/rubys-produce-and-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/russell-s-garden-center",
+      "destination": "/find/russells-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/s-and-s-landscaping",
+      "destination": "/find/s-s-landscaping",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/sargeant-s-berry-farm",
+      "destination": "/find/sargeants-berry-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/silver-creek-and-seamans-orchards-inc",
+      "destination": "/find/silver-creek-seamans-orchards-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/snow-s-garden-center",
+      "destination": "/find/snows-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/stanley-s-greenhouse",
+      "destination": "/find/stanleys-greenhouse",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/star-nursery-garden-center-las-vegas-nv-sxekvc",
+      "destination": "/find/star-nursery-garden-center-las-vegas-nv",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/strawberry-picking-kansas",
+      "destination": "/find/strawberry-patch-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/strawberry-picking-north-dakota",
+      "destination": "/find/strawberry-patch-near-me",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/strawberry-picking-orchards-near-concord-new-hampshire",
+      "destination": "/find/strawberry-patch-near-concord-new-hampshire",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/strawberry-picking-orchards-near-denver-colorado",
+      "destination": "/find/strawberry-patch-near-denver-colorado",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/strawberry-picking-orchards-near-santa-fe-new-mexico",
+      "destination": "/find/strawberry-patch-near-santa-fe-new-mexico",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/suburban-lawn-and-garden-garden-center",
+      "destination": "/find/suburban-lawn-garden-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/summerwinds-nursery-phoenix-az",
+      "destination": "/find/summerwinds-nursery-phoenix",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/sunset-berry-farm-fun-park-market-and-community-garden",
+      "destination": "/find/sunset-berry-farm-fun-park-market-community-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/sweet-berries-and-brambles",
+      "destination": "/find/sweet-berries-brambles",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/sweetbay-farms-nursery-and-garden-center",
+      "destination": "/find/sweetbay-farms-nursery-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/t-bone-s-nursery",
+      "destination": "/find/t-bones-nursery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/taylor-orchards-reynolds-ga",
+      "destination": "/find/taylor-orchards",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/taylor-s-farm-market",
+      "destination": "/find/taylors-farm-market",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/terranova-nursery-and-garden-center",
+      "destination": "/find/terranova-nursery-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/texas-home-and-garden",
+      "destination": "/find/texas-home-garden",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/the-flower-bin-garden-center-and-nursery",
+      "destination": "/find/the-flower-bin-garden-center-nursery",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/the-gardener-s-center",
+      "destination": "/find/the-gardeners-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/thousand-acre-farm-wedding-and-event-venue",
+      "destination": "/find/thousand-acre-farm-wedding-event-venue",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/tony-s-farm-and-garden-center",
+      "destination": "/find/tonys-farm-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/trees-shrubs-and-more",
+      "destination": "/find/trees-shrubs-more",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/verellen-orchards-and-cider-mill",
+      "destination": "/find/verellen-orchards-cider-mill",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/verni-s-garden-center",
+      "destination": "/find/vernis-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/waipi-o-fruit-shack",
+      "destination": "/find/waipio-fruit-shack",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/warren-s-bargains-galore",
+      "destination": "/find/warrens-bargains-galore",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/weaver-s-orchard-inc",
+      "destination": "/find/weavers-orchard-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/weber-s-cider-mill-farm-inc",
+      "destination": "/find/webers-cider-mill-farm-inc",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/weber-s-peachberry-farm",
+      "destination": "/find/webers-peachberry-farm",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/wenninghoff-s-garden-center",
+      "destination": "/find/wenninghoffs-garden-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/wheeler-s-orchard",
+      "destination": "/find/wheelers-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/white-hill-farms-strawberries-and-produce",
+      "destination": "/find/white-hill-farms-strawberries-produce",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/wingard-s-market",
+      "destination": "/find/wingards-market",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/ya-ya-farm-and-orchard",
+      "destination": "/find/ya-ya-farm-orchard",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/you-pick-farms-near-atlanta-georgia",
+      "destination": "/find/u-pick-farms-near-atlanta-georgia",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/you-pick-farms-near-augusta-maine",
+      "destination": "/find/u-pick-farms-near-augusta-maine",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/you-pick-farms-near-bismarck-north-dakota",
+      "destination": "/find/u-pick-farms-near-bismarck-north-dakota",
+      "statusCode": 301
+    },
+    {
+      "source": "/find/you-pick-farms-near-carson-city-nevada",
+      "destination": "/find/u-pick-farms-near-carson-city-nevada",
+      "statusCode": 301
+    },
+    {
+      "source": "/listings",
+      "destination": "/partners",
+      "statusCode": 301
     }
   ]
 }
